@@ -7,7 +7,7 @@ Var
    codigos: vetor[1..MAX_PRODUTOS] de inteiro
    nomes: vetor[1..MAX_PRODUTOS] de caractere
    precos: vetor[1..MAX_PRODUTOS] de real
-   custo: vetor[1..MAX_PRODUTOS] de real
+   custos: vetor[1..MAX_PRODUTOS] de real
    estoques: vetor[1..MAX_PRODUTOS] de inteiro
    estoquesMinimos: vetor[1..MAX_PRODUTOS] de inteiro
    diasParaVencer: vetor[1..MAX_PRODUTOS] de inteiro
@@ -26,10 +26,14 @@ funcao buscarIndicePorCodigo(codigoBusca: inteiro): inteiro
   inicio
     para i de 1 ate qtdProdutos faca
        se codigos[i]= codigoBusca entao
+         escreval("retornando i= ", i)
          retorne i
+       senao
+         escreval("retornando i= -1")
+         retorne -1
        fimse
     fimpara
-    retorne -1
+
 fimfuncao
 
 funcao buscaLinearPorNome(nomeBusca: caractere): inteiro
@@ -38,10 +42,13 @@ funcao buscaLinearPorNome(nomeBusca: caractere): inteiro
   inicio
     para i de 1 ate qtdProdutos faca
        se nomes[i] = nomeBusca entao
+         escreval("retornando i= ", i)
          retorne i
+       senao
+          escreval("retornando i= -1")
+          retorne -1
        fimse
     fimpara
-    retorne -1
 fimfuncao
 
 procedimento trocarProdutos(pos1,pos2:inteiro)
@@ -179,6 +186,14 @@ procedimento inicializarMatrizes()
     fimpara
 fimprocedimento
 
+procedimento imprimirVetor()
+var i: inteiro
+inicio
+   para i de 1 ate qtdProdutos faca
+      escreva(codigos[i], " ")
+   fimpara
+fimprocedimento
+
 procedimento cadastrarProdutos()
 var
   continuar: caractere
@@ -232,18 +247,18 @@ var
     fimenquanto
 fimprocedimento
 
-procedimento registrarVenda()
+procedimento registrarVendas()
    var
      codigoBusca, quantidade, dia: inteiro
      formaPagamento: caractere
      indice: inteiro
-     valorBruto, desconto, valorFinal, lucroVendaTotal: real
+     valorBruto, desconto, valorFinal, lucroVendaAtual: real
    inicio
      se qtdProdutos = 0 entao
         escreval("Nenhum produto cadastrado.")
      senao
         escreval("")
-        escreval("+++++++++++REGISTRO DE VENDA++++++++++++)
+        escreval("+++++++++++REGISTRO DE VENDA++++++++++++")
         escreva("Informe o dia da venda, de 1 a 7: ")
         leia(dia)
         
@@ -253,9 +268,9 @@ procedimento registrarVenda()
           escreval("Codigo do produto.")
           leia(codigoBusca)
           
-          indice <- buscaIndicePorCodigo(codigoBusca)
+          indice <- buscarIndicePorCodigo(codigoBusca)
           
-          se indide = -1 entao
+          se indice = -1 entao
             escreval("Produto não encontrado.")
           senao
             escreval("Produto encontrado: ", nomes[indice])
@@ -319,7 +334,7 @@ procedimento buscarProdutoPorNome()
         escreval("Nenhum produto cadastrado.")
       senao
         escreval("")
-        escreval("++++++++++++BUSCA LINEAR POR NOME+++++++++++++)
+        escreval("++++++++++++BUSCA LINEAR POR NOME+++++++++++++")
         escreva("Digite o nome do produto: ")
         leia(nomeBusca)
         
@@ -367,6 +382,7 @@ Inicio
      escolha opcao
         caso 1
            cadastrarProdutos()
+           imprimirVetor()
         caso 2
            registrarVendas()
         caso 3
