@@ -28,6 +28,7 @@ funcao buscarIndicePorCodigo(codigoBusca: inteiro): inteiro
        se codigos[i]= codigoBusca entao
          escreval("retornando i= ", i)
          retorne i
+         interrompa
        senao
          escreval("retornando i= -1")
          retorne -1
@@ -44,9 +45,11 @@ funcao buscaLinearPorNome(nomeBusca: caractere): inteiro
        se nomes[i] = nomeBusca entao
          escreval("retornando i= ", i)
          retorne i
+         interrompa
        senao
           escreval("retornando i= -1")
           retorne -1
+
        fimse
     fimpara
 fimfuncao
@@ -190,8 +193,34 @@ procedimento imprimirVetor()
 var i: inteiro
 inicio
    para i de 1 ate qtdProdutos faca
-      escreva(codigos[i], " ")
+      escreva("códigos: ", codigos[i], " ")
+      escreva("nomes: ", nomes[i], " ")
+      escreva("precos: ", precos[i], " ")
+      escreva("custos: ", custos[i], " ")
+      escreva("estoques: ", estoques[i], " ")
+      escreva("estoques mínimos: ", estoquesMinimos[i], " ")
+      escreva("dias para vencer: ", diasParaVencer[i], " ")
+      escreval("")
    fimpara
+fimprocedimento
+
+procedimento criarProdutoTeste()
+inicio
+  qtdProdutos <- 2
+   codigos[1] <- 2
+   nomes[1] <- "pao"
+   precos[1] <- 7
+   custos[1] <- 5
+   estoques[1] <- 500
+   estoquesMinimos[1] <- 50
+   diasParaVencer[1] <- 3
+   codigos[2] <- 3
+   nomes[2] <- "coxinha"
+   precos[2] <- 10
+   custos[2] <- 5
+   estoques[2] <- 20
+   estoquesMinimos[2] <- 5
+   diasParaVencer[2] <- 3
 fimprocedimento
 
 procedimento cadastrarProdutos()
@@ -209,7 +238,7 @@ var
        senao
          escreval("")
          escreval("++++++++++CADASTRO DE PRODUTOS++++++++++++")
-         escreva("Codigo: ")
+         escreval("Codigo: ")
          leia(codigoDigitado)
          indiceExistente <- buscarIndicePorCodigo(codigoDigitado)
          se indiceExistente <> -1 entao
@@ -217,22 +246,22 @@ var
          senao
            qtdProdutos <- qtdProdutos + 1
            codigos[qtdProdutos] <- codigoDigitado
-           escreva("Nome: ")
+           escreval("Nome: ")
            leia(nomes[qtdProdutos])
            
-           escreva("Preço de venda: R$ ")
+           escreval("Preço de venda: R$ ")
            leia(precos[qtdProdutos])
            
-           escreva("Custo de produção: R$ ")
+           escreval("Custo de produção: R$ ")
            leia(custos[qtdProdutos])
            
-           escreva("Quantidade em estoque: ")
+           escreval("Quantidade em estoque: ")
            leia(estoques[qtdProdutos])
            
-           escreva("Estoque mínimo: ")
+           escreval("Estoque mínimo: ")
            leia(estoquesMinimos[qtdProdutos])
 
-           escreva("Dias para vencer: ")
+           escreval("Dias para vencer: ")
            leia(diasParaVencer[qtdProdutos])
            
            escreval("Produto cadastrado com sucesso")
@@ -241,7 +270,7 @@ var
              escreval("Atenção: produto perto do vencimento. Sugerir promocao.")
            fimse
          fimse
-         escreva("Deseja cadastrar outro produto? (S/N): ")
+         escreval("Deseja cadastrar outro produto? (S/N): ")
          leia(continuar)
        fimse
     fimenquanto
@@ -259,7 +288,7 @@ procedimento registrarVendas()
      senao
         escreval("")
         escreval("+++++++++++REGISTRO DE VENDA++++++++++++")
-        escreva("Informe o dia da venda, de 1 a 7: ")
+        escreval("Informe o dia da venda, de 1 a 7: ")
         leia(dia)
         
         se (dia<1)ou (dia>7) entao
@@ -275,10 +304,10 @@ procedimento registrarVendas()
           senao
             escreval("Produto encontrado: ", nomes[indice])
             escreval("Estoque atual: ", estoques[indice])
-            escreva("Quantidade vendida: ")
+            escreval("Quantidade vendida: ")
             leia(quantidade)
             
-            escreva("Forma de pagamento, ex: dinheiro, cartao, pix: ")
+            escreval("Forma de pagamento, ex: dinheiro, cartao, pix: ")
             leia(formaPagamento)
             
             se quantidade <=0 entao
@@ -374,6 +403,9 @@ fimprocedimento
 Inicio
   qtdProdutos<-0
   inicializarMatrizes()
+
+  criarProdutoTeste()
+  imprimirVetor()
   
   repita
      mostrarMenu()
